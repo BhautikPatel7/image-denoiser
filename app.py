@@ -2,6 +2,7 @@ import streamlit as st
 import cv2
 import numpy as np
 from PIL import Image
+from io import BytesIO
 
 
 st.set_page_config(page_title="Image Denoising Tool", layout="centered")
@@ -36,9 +37,11 @@ if uploaded_file is not None:
     st.image(result, use_column_width=True)
 
     result_img = Image.fromarray(result)
+    buf = BytesIO()
+    result_img.save(buf, format="PNG")
     st.download_button(
         "Download Processed Image",
-        data=result_img.tobytes(),
+        data=buf.getvalue(),
         file_name="denoised.png",
         mime="image/png"
     )
